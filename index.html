@@ -8,59 +8,83 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     background: #0d0d0d;
-    color: #e8e8e8;
     font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 48px 20px 40px;
+    justify-content: center;
+    padding: 40px 20px;
   }
-  header { text-align: center; margin-bottom: 34px; }
-  h1 {
-    font-size: 30px;
-    font-weight: 600;
-    letter-spacing: 6px;
-  }
-  .sub {
-    margin-top: 10px;
-    font-size: 13px;
-    letter-spacing: 8px;
-    color: #8a8a8a;
-  }
-  figure { width: 100%; max-width: 1080px; }
-  figure img {
+  main { width: 100%; max-width: 1080px; }
+  .photo {
     width: 100%;
     display: block;
     border: 1px solid #2c2c2c;
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
   }
-  figcaption {
-    margin-top: 14px;
+  audio {
+    width: 100%;
+    margin-top: 22px;
+    display: block;
+  }
+  .wallet {
+    margin-top: 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .wallet img {
+    width: 132px;
+    height: 132px;
+    border-radius: 10px;
+  }
+  .addr {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    color: #9a9a9a;
     text-align: center;
-    font-size: 13px;
-    letter-spacing: 4px;
-    color: #8a8a8a;
+    word-break: break-all;
+    max-width: 560px;
+    cursor: pointer;
+    transition: color 0.25s;
+    -webkit-tap-highlight-color: transparent;
   }
-  footer {
-    margin-top: auto;
-    padding-top: 44px;
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: #555;
-  }
+  .addr.copied { color: #7dd87d; }
 </style>
 </head>
 <body>
-  <header>
-    <h1>lin.wwxx.uk</h1>
-    <div class="sub">个 人 小 站</div>
-  </header>
-  <figure>
-    <img src="photo.jpg" alt="板门店黑白照片">
-    <figcaption>板 门 店</figcaption>
-  </figure>
-  <footer>© lin.wwxx.uk</footer>
+  <main>
+    <img class="photo" src="photo.jpg" alt="">
+    <audio controls preload="metadata" src="song.mp3"></audio>
+    <div class="wallet">
+      <img src="wallet-qr.png" alt="">
+      <div class="addr" id="addr" title="">DPEGFw8mYUGNqKaWjezdwcmd8jJMPdEi79UyQsSrNPd7</div>
+    </div>
+  </main>
+  <script>
+    var el = document.getElementById('addr');
+    el.addEventListener('click', function () {
+      var text = el.textContent.trim();
+      function done() {
+        el.classList.add('copied');
+        setTimeout(function () { el.classList.remove('copied'); }, 1200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try { document.execCommand('copy'); } catch (e) {}
+        sel.removeAllRanges();
+        done();
+      }
+    });
+  </script>
 </body>
 </html>
 <!-- managed via token -->
